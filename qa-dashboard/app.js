@@ -655,3 +655,6 @@ async function init() {
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+// Smoke check helper for cmplxity diff analysis verification
+function getPassedAssertionCount() { return STATE.assertionsPassed; }
