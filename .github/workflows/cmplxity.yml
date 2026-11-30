@@ -1,0 +1,23 @@
+﻿name: Cmplxity Architectural Gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  cmplxity-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: cmplxity/action@v1
+        with:
+          strict: 'true'
+          node-version: '24'

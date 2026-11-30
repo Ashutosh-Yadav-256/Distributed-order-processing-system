@@ -1,0 +1,38 @@
+{
+  "$schema": "https://cmplxity.dev/schemas/invariants.v1.json",
+  "version": "1",
+  "exclude": [
+    "**/dist/**",
+    "**/node_modules/**",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/test_*.py",
+    "**/*_test.py"
+  ],
+  "modules": {
+    "mcp-server": {
+      "root": "mcp-server",
+      "deny": []
+    },
+    "qa-dashboard": {
+      "root": "qa-dashboard",
+      "deny": []
+    }
+  },
+  "canonicalUtilities": [],
+  "rules": {
+    "noNewCycles": "error",
+    "enforceBoundaries": "error",
+    "duplicateUtilities": {
+      "level": "error",
+      "minAstNodes": 20,
+      "minJaccard": 0.8
+    },
+    "cognitiveDelta": {
+      "level": "warn",
+      "maxFunctionScore": 15,
+      "maxPrDelta": 25
+    }
+  },
+  "exemptions": []
+}
